@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed JS Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f2f2f2;
+            margin: 0;
+        }
+        .calculator {
+            width: 300px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        .display {
+            width: 100%;
+            height: 60px;
+            text-align: right;
+            font-size: 1.8rem;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-weight: bold;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        button {
+            height: 60px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: white;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .num { background-color: #4CAF50; }
+        .num:hover { background-color: #45a049; }
+        .op { background-color: #FF9800; }
+        .op:hover { background-color: #F57C00; }
+        .clear { background-color: #f44336; grid-column: span 2; }
+        .clear:hover { background-color: #da190b; }
+        .zero { grid-column: span 2; }
+        .equal { background-color: #2196F3; height: 68px; }
+        .equal:hover { background-color: #1976D2; }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" id="result" class="display" readonly>
+        <div class="buttons">
+            <button class="clear" onclick="clr()">C</button>
+            <button class="op" onclick="getData('/')">/</button>
+            <button class="op" onclick="getData('*')">*</button>
+            <button class="num" onclick="getData('7')">7</button>
+            <button class="num" onclick="getData('8')">8</button>
+            <button class="num" onclick="getData('9')">9</button>
+            <button class="op" onclick="getData('-')">-</button>
+            <button class="num" onclick="getData('4')">4</button>
+            <button class="num" onclick="getData('5')">5</button>
+            <button class="num" onclick="getData('6')">6</button>
+            <button class="op" onclick="getData('+')">+</button>
+            <button class="num" onclick="getData('1')">1</button>
+            <button class="num" onclick="getData('2')">2</button>
+            <button class="num" onclick="getData('3')">3</button>
+            <button class="equal" onclick="answer()">=</button>
+            <button class="num zero" onclick="getData('0')">0</button>
+            <button class="num" onclick="getData('.')">.</button>
+        </div>
+    </div>
+
+    <script>
+        let res = document.getElementById("result");
+        let ongoingCalc = "";
+        
+        function getData(input) {
+            if((res.value == "0") || (res.value == "undefined")){
+                res.value = "";
+            }
+            if(["+", "-", "*", "/", "."].indexOf(input) > -1 && res.value == ""){
+                return;
+            }
+            ongoingCalc += input;
+            res.value = ongoingCalc;
+        }
+        
+        function clr() {
+            ongoingCalc = "";
+            res.value = "0";
+        }
+        
+        function answer() {
+            try {
+                ongoingCalc = eval(ongoingCalc);
+                res.value = ongoingCalc;
+            } catch(err) {
+                res.value = "Error";
+                ongoingCalc = "";
+            }
+        }
+    </script>
+</body>
+</html>
